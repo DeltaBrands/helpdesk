@@ -1,0 +1,47 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "autoname": "hash",
+ "creation": "2026-04-08 10:00:00",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "kb",
+  "source_type",
+  "source_id",
+  "chunk_index",
+  "content_hash",
+  "token_count",
+  "content",
+  "embedding",
+  "metadata_json"
+ ],
+ "fields": [
+  {"fieldname": "kb", "fieldtype": "Link", "label": "Knowledge Base", "options": "HD Knowledge Base", "reqd": 1, "in_list_view": 1, "search_index": 1},
+  {"fieldname": "source_type", "fieldtype": "Select", "label": "Source Type", "reqd": 1, "options": "document\nticket\narticle\nmanual", "in_list_view": 1},
+  {"fieldname": "source_id", "fieldtype": "Data", "label": "Source ID", "in_list_view": 1, "search_index": 1},
+  {"fieldname": "chunk_index", "fieldtype": "Int", "label": "Chunk Index", "default": "0"},
+  {"fieldname": "content_hash", "fieldtype": "Data", "label": "Content Hash", "search_index": 1},
+  {"fieldname": "token_count", "fieldtype": "Int", "label": "Token Count"},
+  {"fieldname": "content", "fieldtype": "Long Text", "label": "Content", "reqd": 1},
+  {"fieldname": "embedding", "fieldtype": "Long Text", "label": "Embedding (JSON)"},
+  {"fieldname": "metadata_json", "fieldtype": "Long Text", "label": "Metadata (JSON)"}
+ ],
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-04-08 10:00:00",
+ "modified_by": "Administrator",
+ "module": "Helpdesk",
+ "name": "HD KB Chunk",
+ "naming_rule": "Random",
+ "owner": "Administrator",
+ "permissions": [
+  {"role": "System Manager", "read": 1, "write": 1, "create": 1, "delete": 1, "export": 1, "print": 1, "report": 1, "share": 1},
+  {"role": "Agent Manager", "read": 1, "write": 1, "create": 1, "delete": 1, "export": 1, "print": 1, "report": 1, "share": 1}
+ ],
+ "row_format": "Dynamic",
+ "search_fields": "kb,source_type,source_id,content_hash",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

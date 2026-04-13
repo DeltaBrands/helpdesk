@@ -1,0 +1,40 @@
+{
+  "python.defaultInterpreterPath": "/home/frappe/frappe-bench/env/bin/python",
+  "python.analysis.extraPaths": [
+    "/home/frappe/frappe-bench/apps/frappe",
+    "/home/frappe/frappe-bench/apps/helpdesk",
+    "/home/frappe/frappe-bench/apps/erpnext"
+  ],
+
+  "editor.formatOnSave": true,
+  "[python]": {
+    "editor.defaultFormatter": "charliermarsh.ruff"
+  },
+  "[javascript]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
+  },
+  "[vue]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
+  },
+
+  "files.watcherExclude": {
+    "**/node_modules/**": true,
+    "**/.git/**": true,
+    "**/sites/assets/**": true,
+    "**/__pycache__/**": true,
+    "**/.mypy_cache/**": true
+  },
+  "search.exclude": {
+    "**/node_modules": true,
+    "**/sites/assets": true,
+    "**/.git": true,
+    "**/__pycache__": true
+  },
+
+  "files.associations": {
+    "*.html": "jinja-html"
+  },
+
+  "terminal.integrated.defaultProfile.linux": "bash",
+  "terminal.integrated.cwd": "/home/frappe/frappe-bench"
+}

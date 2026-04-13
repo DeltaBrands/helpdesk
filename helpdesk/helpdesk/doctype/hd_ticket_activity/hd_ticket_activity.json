@@ -7,7 +7,15 @@
  "engine": "InnoDB",
  "field_order": [
   "ticket",
-  "action"
+  "action",
+  "column_break_1",
+  "performed_by",
+  "performed_at",
+  "section_break_detail",
+  "action_detail",
+  "column_break_2",
+  "previous_value",
+  "new_value"
  ],
  "fields": [
   {
@@ -20,12 +28,59 @@
   {
    "fieldname": "action",
    "fieldtype": "Data",
+   "in_list_view": 1,
    "label": "Action"
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "__user",
+   "fieldname": "performed_by",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Performed By",
+   "options": "User",
+   "read_only": 1,
+   "search_index": 1
+  },
+  {
+   "default": "Now",
+   "fieldname": "performed_at",
+   "fieldtype": "Datetime",
+   "in_list_view": 1,
+   "label": "Performed At",
+   "read_only": 1
+  },
+  {
+   "fieldname": "section_break_detail",
+   "fieldtype": "Section Break",
+   "label": "Change Details"
+  },
+  {
+   "fieldname": "action_detail",
+   "fieldtype": "Small Text",
+   "label": "Action Detail"
+  },
+  {
+   "fieldname": "column_break_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "previous_value",
+   "fieldtype": "Small Text",
+   "label": "Previous Value"
+  },
+  {
+   "fieldname": "new_value",
+   "fieldtype": "Small Text",
+   "label": "New Value"
   }
  ],
- "index_web_pages_for_search": 1,
+ "index_web_pages_for_search": 0,
  "links": [],
- "modified": "2025-04-25 11:26:08.120059",
+ "modified": "2026-04-13 12:00:00.000000",
  "modified_by": "Administrator",
  "module": "Helpdesk",
  "name": "HD Ticket Activity",
@@ -46,7 +101,6 @@
   },
   {
    "create": 1,
-   "delete": 1,
    "email": 1,
    "export": 1,
    "print": 1,
@@ -58,7 +112,8 @@
   }
  ],
  "row_format": "Dynamic",
- "sort_field": "modified",
+ "sort_field": "performed_at",
  "sort_order": "DESC",
- "states": []
+ "states": [],
+ "track_changes": 1
 }

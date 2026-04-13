@@ -8,7 +8,11 @@ __pycache__/
 *.log
 tags
 node_modules
-.vscode
+# VS Code - allow shared config, ignore personal files
+.vscode/*
+!.vscode/settings.json
+!.vscode/launch.json
+!.vscode/extensions.json
 
 # Distribution / packaging
 .Python
@@ -37,3 +41,33 @@ helpdesk/public/node_modules
 helpdesk/www/helpdesk/index.html
 desk/components.d.ts
 desk/stats.html
+# Security - secrets and keys
+api_keys.txt
+*.key
+*.pem
+.env
+.env.*
+!.env.example
+
+# Playwright MCP snapshots
+.playwright-mcp/
+
+# Session state
+.remember/
+
+# Deployment (managed in DeltaBrands/frappe-deploy repo)
+deployment/
+
+# Temporary/local files
+*.docx
+*.txt
+!requirements.txt
+smoke-*.png
+nottex.txt
+yonetici_mail.txt
+
+# Reports
+.reports/
+
+# Documentation (auto-generated)
+docs/CODEMAPS/

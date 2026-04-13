@@ -1,0 +1,210 @@
+{% extends "templates/web.html" %}
+
+{% block title %}AI Dashboard - TemizEl Helpdesk{% endblock %}
+
+{% block head_include %}
+<style>
+  body { background: #f8fafc; font-family: -apple-system, system-ui, sans-serif; }
+  .ai-dash { max-width: 1300px; margin: 20px auto; padding: 20px; }
+  .ai-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; }
+  .ai-header h1 { font-size: 28px; color: #1e293b; margin: 0; }
+  .ai-nav { display: flex; gap: 12px; }
+  .ai-nav a { padding: 8px 16px; background: white; border: 1px solid #e2e8f0; border-radius: 8px;
+              text-decoration: none; color: #475569; font-size: 14px; }
+  .ai-nav a:hover { background: #3b82f6; color: white; border-color: #3b82f6; }
+  .stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-bottom: 24px; }
+  .stat-card { background: white; border-radius: 12px; padding: 20px; border: 1px solid #e2e8f0;
+               box-shadow: 0 1px 3px rgba(0,0,0,0.05); }
+  .stat-label { font-size: 12px; text-transform: uppercase; color: #64748b; letter-spacing: 0.5px; margin-bottom: 8px; }
+  .stat-value { font-size: 32px; font-weight: 700; color: #1e293b; }
+  .stat-suffix { font-size: 14px; color: #64748b; margin-left: 4px; font-weight: 400; }
+  .stat-card.success .stat-value { color: #16a34a; }
+  .stat-card.warning .stat-value { color: #f59e0b; }
+  .stat-card.danger .stat-value { color: #dc2626; }
+  .stat-card.primary .stat-value { color: #3b82f6; }
+
+  .panel { background: white; border-radius: 12px; padding: 24px; border: 1px solid #e2e8f0; margin-bottom: 24px; }
+  .panel h2 { font-size: 18px; color: #1e293b; margin: 0 0 16px; padding-bottom: 12px; border-bottom: 1px solid #e2e8f0; }
+
+  table { width: 100%; border-collapse: collapse; }
+  th { background: #f1f5f9; padding: 10px 12px; text-align: left; font-size: 12px; text-transform: uppercase;
+       color: #475569; font-weight: 600; }
+  td { padding: 10px 12px; border-bottom: 1px solid #f1f5f9; font-size: 14px; color: #334155; }
+  tr:hover td { background: #f8fafc; }
+
+  .badge { display: inline-block; padding: 2px 10px; border-radius: 12px; font-size: 11px; font-weight: 600; }
+  .badge-success { background: #dcfce7; color: #166534; }
+  .badge-error { background: #fee2e2; color: #991b1b; }
+  .badge-info { background: #dbeafe; color: #1e40af; }
+
+  .progress-bar { background: #e2e8f0; border-radius: 8px; height: 20px; overflow: hidden; }
+  .progress-fill { background: linear-gradient(90deg, #3b82f6, #8b5cf6); height: 100%; display: flex;
+                   align-items: center; justify-content: flex-end; padding-right: 8px; color: white;
+                   font-size: 11px; font-weight: 600; }
+
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  @media (max-width: 768px) { .two-col { grid-template-columns: 1fr; } }
+</style>
+{% endblock %}
+
+{% block page_content %}
+<div class="ai-dash">
+  <div class="ai-header">
+    <h1>🤖 AI Dashboard</h1>
+    <div class="ai-nav">
+      <a href="/app/hd-ai-settings">⚙️ Ayarlar</a>
+      <a href="/app/hd-ai-log">📋 Tum Loglar</a>
+      <a href="/helpdesk">↩️ Helpdesk</a>
+    </div>
+  </div>
+
+  <!-- Top Stats -->
+  <div class="stat-grid">
+    <div class="stat-card primary">
+      <div class="stat-label">Toplam API Cagrisi</div>
+      <div class="stat-value">{{ stats.settings.total_calls }}</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Toplam Token</div>
+      <div class="stat-value">{{ "{:,}".format(stats.settings.total_tokens) }}</div>
+    </div>
+    <div class="stat-card success">
+      <div class="stat-label">Toplam Maliyet</div>
+      <div class="stat-value">${{ "%.4f"|format(stats.settings.total_cost) }}</div>
+    </div>
+    <div class="stat-card warning">
+      <div class="stat-label">Bu Ay Maliyet</div>
+      <div class="stat-value">${{ "%.4f"|format(stats.settings.this_month_cost) }}</div>
+      {% if stats.settings.budget %}
+      <div style="font-size:11px;color:#64748b;margin-top:4px;">
+        Butce: ${{ "%.2f"|format(stats.settings.budget) }}
+      </div>
+      {% endif %}
+    </div>
+    <div class="stat-card {% if stats.success_rate >= 90 %}success{% elif stats.success_rate >= 70 %}warning{% else %}danger{% endif %}">
+      <div class="stat-label">Basari Orani</div>
+      <div class="stat-value">{{ stats.success_rate }}<span class="stat-suffix">%</span></div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Ort. Sure</div>
+      <div class="stat-value">{{ "%.0f"|format(stats.avg_duration_ms) }}<span class="stat-suffix">ms</span></div>
+    </div>
+    <div class="stat-card danger">
+      <div class="stat-label">Hata Sayisi</div>
+      <div class="stat-value">{{ stats.settings.errors }}</div>
+    </div>
+  </div>
+
+  <!-- Period Counts -->
+  <div class="stat-grid">
+    <div class="stat-card">
+      <div class="stat-label">Bugun</div>
+      <div class="stat-value">{{ stats.counts.today }}</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Bu Hafta</div>
+      <div class="stat-value">{{ stats.counts.this_week }}</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Bu Ay</div>
+      <div class="stat-value">{{ stats.counts.this_month }}</div>
+    </div>
+  </div>
+
+  <div class="two-col">
+    <!-- Operation Breakdown -->
+    <div class="panel">
+      <h2>📊 Islem Tiplerine Gore Kullanim (Bu Ay)</h2>
+      {% if stats.by_operation %}
+      <table>
+        <thead>
+          <tr>
+            <th>Islem</th>
+            <th style="text-align:right;">Sayi</th>
+            <th style="text-align:right;">Token</th>
+            <th style="text-align:right;">Maliyet</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for op in stats.by_operation %}
+          <tr>
+            <td><strong>{{ op.operation }}</strong></td>
+            <td style="text-align:right;">{{ op.count }}</td>
+            <td style="text-align:right;">{{ "{:,}".format(op.tokens|int) }}</td>
+            <td style="text-align:right;">${{ "%.4f"|format(op.cost|float) }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      {% else %}
+      <p style="color:#64748b;">Bu ay henuz islem kaydedilmemis.</p>
+      {% endif %}
+    </div>
+
+    <!-- Recent Errors -->
+    <div class="panel">
+      <h2>⚠️ Son Hatalar</h2>
+      {% if stats.recent_errors %}
+      <table>
+        <thead>
+          <tr>
+            <th>Islem</th>
+            <th>Ticket</th>
+            <th>Hata</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for err in stats.recent_errors[:8] %}
+          <tr>
+            <td><span class="badge badge-error">{{ err.operation }}</span></td>
+            <td>{% if err.ticket %}<a href="/helpdesk/tickets/{{ err.ticket }}">#{{ err.ticket }}</a>{% else %}-{% endif %}</td>
+            <td style="font-size:12px;">{{ (err.error_message or '')[:80] }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      {% else %}
+      <p style="color:#16a34a;">✓ Hata yok</p>
+      {% endif %}
+    </div>
+  </div>
+
+  <!-- Budget Progress -->
+  {% if stats.settings.budget %}
+  <div class="panel">
+    <h2>💰 Aylik Butce Kullanimi</h2>
+    {% set pct = (stats.settings.this_month_cost / stats.settings.budget * 100) if stats.settings.budget > 0 else 0 %}
+    <div class="progress-bar">
+      <div class="progress-fill" style="width:{{ pct if pct < 100 else 100 }}%;">
+        {{ "%.1f"|format(pct) }}%
+      </div>
+    </div>
+    <p style="margin-top:12px;color:#64748b;font-size:14px;">
+      ${{ "%.4f"|format(stats.settings.this_month_cost) }} kullanildi /
+      ${{ "%.2f"|format(stats.settings.budget) }} butce
+    </p>
+  </div>
+  {% endif %}
+
+  <!-- Quick Actions -->
+  <div class="panel">
+    <h2>⚡ Hizli Islemler</h2>
+    <p style="color:#64748b;margin-bottom:16px;">Tum AI ozellikleri API uzerinden de erisilebilir.</p>
+    <table>
+      <thead>
+        <tr><th>Ozellik</th><th>API Endpoint</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Gemini Test</td><td><code>helpdesk.llm_integration.test_gemini_connection</code></td></tr>
+        <tr><td>Haftalik Digest</td><td><code>helpdesk.llm_integration.generate_digest_now</code></td></tr>
+        <tr><td>Aylik Rapor</td><td><code>helpdesk.llm_advanced.generate_monthly_report_now</code></td></tr>
+        <tr><td>Benzer Ticket Bul</td><td><code>helpdesk.llm_advanced.find_similar_tickets</code></td></tr>
+        <tr><td>Duygu Analizi</td><td><code>helpdesk.llm_advanced.analyze_sentiment</code></td></tr>
+        <tr><td>Akilli Yonlendirme</td><td><code>helpdesk.llm_advanced.suggest_routing</code></td></tr>
+        <tr><td>Yanit Taslagi</td><td><code>helpdesk.llm_advanced.draft_response</code></td></tr>
+        <tr><td>KB Makale Olustur</td><td><code>helpdesk.llm_advanced.generate_kb_article</code></td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

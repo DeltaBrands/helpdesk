@@ -1,0 +1,18 @@
+{
+  "baseURL": "http://helpdesk.localhost:8000",
+  "admin": { "user": "Administrator", "pwd": "admin" },
+  "tickets": [
+    { "name": "1", "subject": "Welcome to Helpdesk" },
+    { "name": "2", "subject": "Lavanta sabun renk farkliligi - Parti #2024-156" },
+    { "name": "3", "subject": "20L bidon kapak sizintisi" },
+    { "name": "4", "subject": "Siparis #ORD-2024-0892 eksik teslimat" },
+    { "name": "5", "subject": "Mart ayi faturalarinda KDV orani hatasi" }
+  ],
+  "primaryTicket": "2",
+  "agents": ["Document Analyzer", "Ticket Triage Bot"],
+  "kbs": ["TemizEl Genel Bilgi"],
+  "promptTemplates": ["Yanit Taslagi", "Duygu Analizi", "Ticket Ozet"],
+  "expectedAgentCount": 2,
+  "expectedToolsMin": 17,
+  "expectedTemplatesCount": 3
+}

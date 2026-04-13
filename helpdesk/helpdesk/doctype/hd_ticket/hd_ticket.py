@@ -1,4 +1,5 @@
 import json
+import re
 import uuid
 from datetime import timedelta
 from email.utils import parseaddr
@@ -69,8 +70,15 @@ class HDTicket(Document):
             "helpdesk:ticket-update", room=room, data={"ticket_id": self.name}
         )
 
+    _LEGACY_ID_PATTERN = re.compile(r"^CC-\d{4}$")
+
     def autoname(self):
-        return self.name
+        legacy_id = self.get("custom_legacy_id")
+        if legacy_id:
+            if not self._LEGACY_ID_PATTERN.match(legacy_id):
+                frappe.throw(f"Invalid legacy ID format: {legacy_id!r}")
+            self.name = legacy_id
+        # Otherwise, Frappe's naming_series handler will generate CC-.####
 
     def before_insert(self):
         self.generate_key()
@@ -1216,8 +1224,11 @@ def has_permission(doc, user=None):
             assignees = json.loads(doc._assign)
             if user in assignees:
                 return True
-        except:
-            return False
+        except (json.JSONDecodeError, TypeError) as e:
+            frappe.log_error(
+                title="HD Ticket Permission - Invalid _assign JSON",
+                message=f"Ticket: {doc.name}, User: {user}, Error: {e}",
+            )
 
     teams = get_agents_team()
     if any([team.get("ignore_restrictions") for team in teams]):

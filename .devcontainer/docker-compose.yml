@@ -1,0 +1,104 @@
+services:
+  mariadb:
+    image: mariadb:10.11
+    container_name: helpdesk-devcontainer-mariadb
+    restart: unless-stopped
+    command:
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_unicode_ci
+      - --skip-character-set-client-handshake
+      - --skip-innodb-read-only-compressed
+      - --innodb-buffer-pool-size=256M
+    environment:
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:-123}
+    volumes:
+      - mariadb-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+    networks:
+      - frappe-network
+
+  redis-cache:
+    image: redis:7-alpine
+    container_name: helpdesk-devcontainer-redis-cache
+    restart: unless-stopped
+    command: redis-server --maxmemory 256mb --maxmemory-policy allkeys-lru
+    volumes:
+      - redis-cache-data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+    networks:
+      - frappe-network
+
+  redis-queue:
+    image: redis:7-alpine
+    container_name: helpdesk-devcontainer-redis-queue
+    restart: unless-stopped
+    volumes:
+      - redis-queue-data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+    networks:
+      - frappe-network
+
+  redis-socketio:
+    image: redis:7-alpine
+    container_name: helpdesk-devcontainer-redis-socketio
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+    networks:
+      - frappe-network
+
+  frappe:
+    image: frappe/bench:latest
+    container_name: helpdesk-devcontainer-frappe
+    command: sleep infinity
+    environment:
+      - SHELL=/bin/bash
+      - DB_ROOT_PASSWORD=${DB_ROOT_PASSWORD:-123}
+      - SITE_NAME=${SITE_NAME:-helpdesk.localhost}
+      - ADMIN_PASSWORD=${ADMIN_PASSWORD:-admin}
+      - DEVELOPER_MODE=1
+    working_dir: /workspace
+    volumes:
+      - ../:/workspace:cached
+      - bench-data:/home/frappe
+    depends_on:
+      mariadb:
+        condition: service_healthy
+      redis-cache:
+        condition: service_healthy
+      redis-queue:
+        condition: service_healthy
+      redis-socketio:
+        condition: service_healthy
+    networks:
+      - frappe-network
+
+volumes:
+  mariadb-data:
+    driver: local
+  redis-cache-data:
+    driver: local
+  redis-queue-data:
+    driver: local
+  bench-data:
+    driver: local
+
+networks:
+  frappe-network:
+    driver: bridge

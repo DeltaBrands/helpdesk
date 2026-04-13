@@ -16,12 +16,32 @@ add_to_apps_screen = [
         "title": "Helpdesk",
         "route": "/helpdesk",
         "has_permission": "helpdesk.api.permission.has_app_permission",
-    }
+    },
+    {
+        "name": "ai-hub",
+        "logo": "/assets/helpdesk/desk/favicon.svg",
+        "title": "AI Hub",
+        "route": "/app/ai-dashboard",
+        "has_permission": "helpdesk.api.permission.has_app_permission",
+    },
 ]
+
+doctype_list_js = {
+    "HD Ticket": "public/js/hd_ticket_list.js",
+}
+
+doctype_js = {
+    "HD Ticket": "public/js/hd_ticket_form.js",
+}
 
 get_site_info = "helpdesk.activation.get_site_info"
 
 after_install = "helpdesk.setup.install.after_install"
+
+# Audit logging hooks
+on_login = "helpdesk.audit_logger.on_login"
+on_logout = "helpdesk.audit_logger.on_logout"
+on_login_failure = "helpdesk.audit_logger.on_login_failure"
 after_migrate = [
     "helpdesk.search.build_index_in_background",
     "helpdesk.search.download_corpus",
@@ -34,12 +54,20 @@ after_migrate = [
 sqlite_search = ["helpdesk.search_sqlite.HelpdeskSearch"]
 
 scheduler_events = {
-    "all": [
-        "helpdesk.search.build_index_if_not_exists",
-        "helpdesk.search.download_corpus",
-    ],
+    "cron": {
+        "*/15 * * * *": [
+            "helpdesk.search.build_index_if_not_exists",
+            "helpdesk.search.download_corpus",
+        ],
+    },
     "daily": [
         "helpdesk.helpdesk.doctype.hd_ticket.hd_ticket.close_tickets_after_n_days"
+    ],
+    "weekly_long": [
+        "helpdesk.llm_integration.generate_weekly_digest"
+    ],
+    "monthly_long": [
+        "helpdesk.llm_advanced.generate_monthly_report"
     ],
 }
 
@@ -66,6 +94,18 @@ doc_events = {
     "Assignment Rule": {
         "on_trash": "helpdesk.extends.assignment_rule.on_assignment_rule_trash",
         "validate": "helpdesk.extends.assignment_rule.on_assignment_rule_validate",
+    },
+    "HD Ticket": {
+        "before_insert": [
+            "helpdesk.overrides.ticket_dedup.check_message_id_duplicate",
+        ],
+        "after_insert": [
+            "helpdesk.llm_integration.auto_fill_ticket_from_email",
+            "helpdesk.llm_advanced.detect_repeat_complainant",
+        ],
+        "before_save": [
+            "helpdesk.complaint_notifications.check_safety_escalation",
+        ],
     },
 }
 

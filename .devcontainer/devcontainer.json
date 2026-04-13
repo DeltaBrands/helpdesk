@@ -1,0 +1,66 @@
+{
+  "name": "Frappe Helpdesk Dev",
+  "dockerComposeFile": "docker-compose.yml",
+  "service": "frappe",
+  "workspaceFolder": "/workspace",
+
+  "remoteUser": "frappe",
+
+  "forwardPorts": [8000, 9000, 2300],
+  "portsAttributes": {
+    "8000": { "label": "Frappe Web", "onAutoForward": "notify" },
+    "9000": { "label": "Frappe Socketio", "onAutoForward": "silent" },
+    "2300": { "label": "Vite Dev", "onAutoForward": "notify" }
+  },
+
+  "customizations": {
+    "vscode": {
+      "settings": {
+        "python.defaultInterpreterPath": "/home/frappe/frappe-bench/env/bin/python",
+        "python.analysis.extraPaths": [
+          "/home/frappe/frappe-bench/apps/frappe",
+          "/home/frappe/frappe-bench/apps/helpdesk",
+          "/home/frappe/frappe-bench/apps/erpnext"
+        ],
+        "editor.formatOnSave": true,
+        "[python]": {
+          "editor.defaultFormatter": "charliermarsh.ruff"
+        },
+        "files.watcherExclude": {
+          "**/node_modules/**": true,
+          "**/.git/**": true,
+          "**/sites/assets/**": true
+        },
+        "search.exclude": {
+          "**/node_modules": true,
+          "**/sites/assets": true,
+          "**/.git": true
+        },
+        "terminal.integrated.defaultProfile.linux": "bash",
+        "terminal.integrated.cwd": "/home/frappe/frappe-bench"
+      },
+      "extensions": [
+        "ms-python.python",
+        "charliermarsh.ruff",
+        "ms-python.debugpy",
+        "dbaeumer.vscode-eslint",
+        "vue.volar",
+        "esbenp.prettier-vscode",
+        "eamodio.gitlens",
+        "ms-azuretools.vscode-docker",
+        "EditorConfig.EditorConfig",
+        "mikestead.dotenv"
+      ]
+    }
+  },
+
+  "postCreateCommand": "/workspace/.devcontainer/post-create.sh",
+  "postStartCommand": "cd /home/frappe/frappe-bench && bench start &",
+
+  "features": {
+    "ghcr.io/devcontainers/features/node:1": {
+      "version": "18"
+    },
+    "ghcr.io/devcontainers/features/git:1": {}
+  }
+}

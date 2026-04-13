@@ -1,13 +1,14 @@
 {
  "actions": [],
  "allow_import": 1,
- "autoname": "autoincrement",
+ "autoname": "naming_series:",
  "creation": "2023-10-17 14:27:11.078679",
  "doctype": "DocType",
  "document_type": "Setup",
  "email_append_to": 1,
  "engine": "InnoDB",
  "field_order": [
+  "naming_series",
   "subject_section",
   "subject",
   "raised_by",
@@ -18,6 +19,42 @@
   "ticket_type",
   "agent_group",
   "summary",
+  "complaint_intake_tab",
+  "complaint_section_a",
+  "custom_brand",
+  "custom_source",
+  "custom_form_of_contact",
+  "complaint_col_break_01",
+  "custom_retailer",
+  "custom_unit_upc",
+  "custom_production_code",
+  "complainant_section",
+  "custom_complainant_name",
+  "custom_complainant_phone",
+  "complainant_col_break",
+  "custom_complainant_address",
+  "custom_complainant_email",
+  "complaint_tracking_section",
+  "custom_photos_received",
+  "custom_sample_returned",
+  "custom_follow_up_required",
+  "complaint_tracking_col_break",
+  "custom_follow_up_action",
+  "custom_repeat_complainant",
+  "custom_prior_complaints",
+  "custom_legacy_id",
+  "investigation_tab",
+  "investigation_section",
+  "custom_regulatory_risk",
+  "custom_risk_level",
+  "custom_responsible_person",
+  "investigation_col_break",
+  "custom_recall_required",
+  "custom_quarantine_required",
+  "corrective_action_section",
+  "custom_vendor_response",
+  "custom_root_cause",
+  "custom_corrective_action",
   "sb_details",
   "description",
   "template",
@@ -70,6 +107,16 @@
   "feedback_extra"
  ],
  "fields": [
+  {
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "label": "Series",
+   "options": "CC-.####",
+   "default": "CC-.####",
+   "hidden": 1,
+   "no_copy": 1,
+   "set_only_once": 1
+  },
   {
    "fieldname": "subject_section",
    "fieldtype": "Section Break",
@@ -411,6 +458,207 @@
    "label": "Summary"
   },
   {
+   "fieldname": "complaint_intake_tab",
+   "fieldtype": "Tab Break",
+   "label": "Complaint Intake"
+  },
+  {
+   "fieldname": "complaint_section_a",
+   "fieldtype": "Section Break",
+   "label": "Section A - Complaint Details"
+  },
+  {
+   "fieldname": "custom_brand",
+   "fieldtype": "Link",
+   "label": "Brand",
+   "options": "HD Brand",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "link_filters": "[[\"HD Brand\",\"disabled\",\"=\",0]]"
+  },
+  {
+   "fieldname": "custom_source",
+   "fieldtype": "Select",
+   "label": "Source",
+   "options": "\nConsumer\nB2B Customer"
+  },
+  {
+   "fieldname": "custom_form_of_contact",
+   "fieldtype": "Select",
+   "label": "Form of Contact",
+   "options": "\nPhone\nEmail\nMail\nWeb Portal"
+  },
+  {
+   "fieldname": "complaint_col_break_01",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "custom_retailer",
+   "fieldtype": "Data",
+   "label": "Retailer"
+  },
+  {
+   "fieldname": "custom_unit_upc",
+   "fieldtype": "Data",
+   "label": "Unit UPC"
+  },
+  {
+   "fieldname": "custom_production_code",
+   "fieldtype": "Data",
+   "label": "Production Code (PRX)"
+  },
+  {
+   "fieldname": "complainant_section",
+   "fieldtype": "Section Break",
+   "label": "Complainant Information"
+  },
+  {
+   "fieldname": "custom_complainant_name",
+   "fieldtype": "Data",
+   "label": "Complainant Name"
+  },
+  {
+   "fieldname": "custom_complainant_phone",
+   "fieldtype": "Data",
+   "label": "Complainant Phone",
+   "options": "Phone"
+  },
+  {
+   "fieldname": "complainant_col_break",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "custom_complainant_address",
+   "fieldtype": "Small Text",
+   "label": "Complainant Address"
+  },
+  {
+   "fieldname": "custom_complainant_email",
+   "fieldtype": "Data",
+   "label": "Complainant Email",
+   "options": "Email"
+  },
+  {
+   "fieldname": "complaint_tracking_section",
+   "fieldtype": "Section Break",
+   "label": "Tracking"
+  },
+  {
+   "fieldname": "custom_photos_received",
+   "fieldtype": "Check",
+   "label": "Photos Received",
+   "default": "0"
+  },
+  {
+   "fieldname": "custom_sample_returned",
+   "fieldtype": "Check",
+   "label": "Sample Returned",
+   "default": "0"
+  },
+  {
+   "fieldname": "custom_follow_up_required",
+   "fieldtype": "Check",
+   "label": "Follow Up Required",
+   "default": "0"
+  },
+  {
+   "fieldname": "complaint_tracking_col_break",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "custom_follow_up_action",
+   "fieldtype": "Small Text",
+   "label": "Follow Up Action",
+   "depends_on": "eval:doc.custom_follow_up_required"
+  },
+  {
+   "fieldname": "custom_repeat_complainant",
+   "fieldtype": "Check",
+   "label": "Repeat Complainant",
+   "default": "0",
+   "read_only": 1,
+   "description": "Auto-detected based on phone/email match"
+  },
+  {
+   "fieldname": "custom_prior_complaints",
+   "fieldtype": "Small Text",
+   "label": "Prior Complaints",
+   "read_only": 1,
+   "description": "Comma-separated IDs of prior complaints"
+  },
+  {
+   "fieldname": "custom_legacy_id",
+   "fieldtype": "Data",
+   "label": "Legacy ID",
+   "hidden": 1,
+   "read_only": 1,
+   "description": "Original complaint ID from Excel migration (CC-0394 to CC-0820)"
+  },
+  {
+   "fieldname": "investigation_tab",
+   "fieldtype": "Tab Break",
+   "label": "Investigation"
+  },
+  {
+   "fieldname": "investigation_section",
+   "fieldtype": "Section Break",
+   "label": "Section B - Investigation"
+  },
+  {
+   "fieldname": "custom_regulatory_risk",
+   "fieldtype": "Small Text",
+   "label": "Regulatory Risk"
+  },
+  {
+   "fieldname": "custom_risk_level",
+   "fieldtype": "Select",
+   "label": "Risk Level",
+   "options": "\nLow\nMedium\nHigh\nCritical",
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "custom_responsible_person",
+   "fieldtype": "Link",
+   "label": "Responsible Person",
+   "options": "User"
+  },
+  {
+   "fieldname": "investigation_col_break",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "custom_recall_required",
+   "fieldtype": "Check",
+   "label": "Recall Required",
+   "default": "0"
+  },
+  {
+   "fieldname": "custom_quarantine_required",
+   "fieldtype": "Check",
+   "label": "Quarantine Required",
+   "default": "0"
+  },
+  {
+   "fieldname": "corrective_action_section",
+   "fieldtype": "Section Break",
+   "label": "Root Cause & Corrective Action"
+  },
+  {
+   "fieldname": "custom_vendor_response",
+   "fieldtype": "Text Editor",
+   "label": "Response from Vendor"
+  },
+  {
+   "fieldname": "custom_root_cause",
+   "fieldtype": "Text Editor",
+   "label": "Root Cause"
+  },
+  {
+   "fieldname": "custom_corrective_action",
+   "fieldtype": "Text Editor",
+   "label": "Corrective Action Plan"
+  },
+  {
    "fieldname": "split_and_merge_section",
    "fieldtype": "Section Break",
    "label": "Split and Merge"
@@ -473,7 +721,7 @@
  "modified_by": "Administrator",
  "module": "Helpdesk",
  "name": "HD Ticket",
- "naming_rule": "Autoincrement",
+ "naming_rule": "By \"Naming Series\" field",
  "owner": "Administrator",
  "permissions": [
   {

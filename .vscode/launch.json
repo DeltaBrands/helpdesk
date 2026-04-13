@@ -1,0 +1,64 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Frappe Web (Gunicorn)",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "/home/frappe/frappe-bench/env/bin/gunicorn",
+      "args": [
+        "--bind", "0.0.0.0:8000",
+        "--workers", "1",
+        "--timeout", "120",
+        "--reload",
+        "frappe.app:application"
+      ],
+      "cwd": "/home/frappe/frappe-bench/sites",
+      "env": {
+        "DEV_SERVER": "1"
+      },
+      "justMyCode": false,
+      "console": "integratedTerminal"
+    },
+    {
+      "name": "Frappe Worker (Background Jobs)",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "/home/frappe/frappe-bench/env/bin/bench",
+      "args": ["worker", "--queue", "default,short,long"],
+      "cwd": "/home/frappe/frappe-bench",
+      "justMyCode": false,
+      "console": "integratedTerminal"
+    },
+    {
+      "name": "Bench Console",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "/home/frappe/frappe-bench/env/bin/bench",
+      "args": ["console"],
+      "cwd": "/home/frappe/frappe-bench",
+      "justMyCode": false,
+      "console": "integratedTerminal"
+    },
+    {
+      "name": "Attach to Running Process",
+      "type": "debugpy",
+      "request": "attach",
+      "connect": {
+        "host": "localhost",
+        "port": 5678
+      },
+      "pathMappings": [
+        {
+          "localRoot": "/workspace",
+          "remoteRoot": "/workspace"
+        },
+        {
+          "localRoot": "/home/frappe/frappe-bench/apps",
+          "remoteRoot": "/home/frappe/frappe-bench/apps"
+        }
+      ],
+      "justMyCode": false
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+ "content": null,
+ "creation": "2026-04-08 10:00:00",
+ "docstatus": 0,
+ "doctype": "Page",
+ "idx": 0,
+ "modified": "2026-04-08 10:00:00",
+ "modified_by": "Administrator",
+ "module": "Helpdesk",
+ "name": "doc-workflows",
+ "owner": "Administrator",
+ "page_name": "doc-workflows",
+ "roles": [
+  {"role": "System Manager"},
+  {"role": "Agent Manager"},
+  {"role": "Agent"}
+ ],
+ "standard": "Yes",
+ "system_page": 0,
+ "title": "Document Workflows"
+}

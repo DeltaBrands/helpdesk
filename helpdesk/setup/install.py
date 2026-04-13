@@ -33,6 +33,10 @@ def after_install():
     add_property_setters()
     add_website_settings_permission()
     add_default_views()
+    create_complaint_brands()
+    create_complaint_ticket_types()
+    initialize_naming_series()
+    create_investigation_partner_role()
     # Always keep this at last, because sql_ddl makes the db commit
     add_fts_index()
 
@@ -326,27 +330,34 @@ def add_default_status():
             "order": 1,
         },
         {
+            "label_agent": "Under Investigation",
+            "color": "Orange",
+            "enabled": 1,
+            "category": "Open",
+            "order": 2,
+        },
+        {
             "label_agent": "Replied",
             "color": "Blue",
             "enabled": 1,
             "category": "Paused",
             "different_view": 1,
             "label_customer": "Awaiting Response",
-            "order": 2,
+            "order": 3,
         },
         {
             "label_agent": "Resolved",
             "color": "Green",
             "enabled": 1,
             "category": "Resolved",
-            "order": 3,
+            "order": 4,
         },
         {
             "label_agent": "Closed",
             "color": "Gray",
             "enabled": 1,
             "category": "Resolved",
-            "order": 4,
+            "order": 5,
         },
     ]
     for status in statuses:
@@ -395,3 +406,86 @@ def add_index_if_not_exists(table, column, index_name):
             table=table, index_name=index_name, column=column
         )
     )
+
+
+def create_complaint_brands():
+    """Create default brands as defined in PRD Complaint Intake System v1.1."""
+    brands = [
+        {"brand_name": "Great Scents", "brand_code": "GS"},
+        {"brand_name": "PowerHouse", "brand_code": "PH"},
+        {"brand_name": "Home Select", "brand_code": "HS"},
+        {"brand_name": "Lucky Super Soft", "brand_code": "LSS"},
+        {"brand_name": "Personal Care", "brand_code": "PC"},
+        {"brand_name": "Shea Solutions", "brand_code": "SS"},
+        {"brand_name": "Clarisse", "brand_code": "CL"},
+        {"brand_name": "Baby Love", "brand_code": "BL"},
+        {"brand_name": "Other", "brand_code": "OTH"},
+    ]
+    for brand in brands:
+        if not frappe.db.exists("HD Brand", brand["brand_name"]):
+            frappe.get_doc({"doctype": "HD Brand", **brand}).insert(
+                ignore_permissions=True
+            )
+
+
+def create_complaint_ticket_types():
+    """Create PRD complaint types as HD Ticket Type records."""
+    complaint_types = [
+        "Product Quality",
+        "Product Performance",
+        "Packaging Defect",
+        "Safety/Medical",
+        "Shipping/Fulfillment",
+    ]
+    for ticket_type in complaint_types:
+        if not frappe.db.exists("HD Ticket Type", ticket_type):
+            doc = frappe.new_doc("HD Ticket Type")
+            doc.name = ticket_type
+            doc.is_system = False
+            doc.save(ignore_permissions=True)
+
+
+def initialize_naming_series():
+    """Set the CC- naming series counter to start at CC-1001.
+
+    Legacy records occupy CC-0394 through CC-0820.
+    Gap between CC-0820 and CC-1001 is preserved per PRD.
+    """
+    if not frappe.db.exists("Series", "CC-"):
+        frappe.db.sql(
+            "INSERT INTO `tabSeries` (`name`, `current`) VALUES (%s, %s)",
+            ("CC-", 1000),
+        )
+    else:
+        current = frappe.db.sql(
+            "SELECT `current` FROM `tabSeries` WHERE `name` = %s",
+            ("CC-",),
+        )[0][0]
+        if current < 1000:
+            frappe.db.sql(
+                "UPDATE `tabSeries` SET `current` = %s WHERE `name` = %s",
+                (1000, "CC-"),
+            )
+
+
+def create_investigation_partner_role():
+    """Create Investigation Partner role for DKSY/DITAP factory partners.
+
+    This role grants portal-only access to HD Ticket with write permission
+    limited to Section B (Investigation) fields.
+    """
+    role_name = "Investigation Partner"
+    if not frappe.db.exists("Role", role_name):
+        frappe.get_doc({
+            "doctype": "Role",
+            "role_name": role_name,
+            "desk_access": 0,
+            "is_custom": 1,
+        }).insert(ignore_permissions=True)
+
+    # Add read + limited write permission for HD Ticket
+    add_permission("HD Ticket", role_name, 0)
+    update_permission_property("HD Ticket", role_name, 0, "write", 1)
+
+    # Add read permission for HD Brand (needed for Link field)
+    add_permission("HD Brand", role_name, 0)
