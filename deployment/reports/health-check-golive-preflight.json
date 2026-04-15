@@ -1,0 +1,249 @@
+{
+  "stack": "both",
+  "total": 48,
+  "pass": 44,
+  "warn": 4,
+  "fail": 0,
+  "results": [
+    {
+      "status": "PASS",
+      "check": "container frappe-mariadb",
+      "message": "running"
+    },
+    {
+      "status": "PASS",
+      "check": "container frappe-redis-cache",
+      "message": "running"
+    },
+    {
+      "status": "PASS",
+      "check": "container frappe-redis-queue",
+      "message": "running"
+    },
+    {
+      "status": "PASS",
+      "check": "container frappe-redis-socketio",
+      "message": "running"
+    },
+    {
+      "status": "PASS",
+      "check": "container frappe-backend",
+      "message": "running"
+    },
+    {
+      "status": "PASS",
+      "check": "container frappe-frontend",
+      "message": "running"
+    },
+    {
+      "status": "PASS",
+      "check": "container frappe-websocket",
+      "message": "running"
+    },
+    {
+      "status": "PASS",
+      "check": "container frappe-queue-short",
+      "message": "running"
+    },
+    {
+      "status": "PASS",
+      "check": "container frappe-queue-long",
+      "message": "running"
+    },
+    {
+      "status": "PASS",
+      "check": "container frappe-scheduler",
+      "message": "running"
+    },
+    {
+      "status": "PASS",
+      "check": "[original] HTTP ping",
+      "message": "https://helpdesk.deltabrands.internal/api/method/ping"
+    },
+    {
+      "status": "PASS",
+      "check": "[original] mariadb",
+      "message": "ping ok"
+    },
+    {
+      "status": "PASS",
+      "check": "[original] frappe-redis-cache",
+      "message": "PONG"
+    },
+    {
+      "status": "PASS",
+      "check": "[original] frappe-redis-queue",
+      "message": "PONG"
+    },
+    {
+      "status": "PASS",
+      "check": "[original] frappe-redis-socketio",
+      "message": "PONG"
+    },
+    {
+      "status": "PASS",
+      "check": "[frappe] DocType DocType",
+      "message": "count=805"
+    },
+    {
+      "status": "PASS",
+      "check": "[erpnext] DocType Customer",
+      "message": "count=0"
+    },
+    {
+      "status": "PASS",
+      "check": "[helpdesk] DocType HD Ticket",
+      "message": "count=1"
+    },
+    {
+      "status": "PASS",
+      "check": "[frappe-backend] disk usage",
+      "message": "55% used (131G)"
+    },
+    {
+      "status": "WARN",
+      "check": "[frappe-backend] queue depth",
+      "message": "could not query"
+    },
+    {
+      "status": "WARN",
+      "check": "[frappe-backend] scheduler",
+      "message": "Scheduler is disabled for site helpdesk.deltabrands.internal "
+    },
+    {
+      "status": "PASS",
+      "check": "[frappe-backend] recent errors",
+      "message": "0"
+    },
+    {
+      "status": "PASS",
+      "check": "container frappe-full-mariadb",
+      "message": "running"
+    },
+    {
+      "status": "PASS",
+      "check": "container frappe-full-redis-cache",
+      "message": "running"
+    },
+    {
+      "status": "PASS",
+      "check": "container frappe-full-redis-queue",
+      "message": "running"
+    },
+    {
+      "status": "PASS",
+      "check": "container frappe-full-redis-socketio",
+      "message": "running"
+    },
+    {
+      "status": "PASS",
+      "check": "container frappe-full-backend",
+      "message": "running"
+    },
+    {
+      "status": "PASS",
+      "check": "container frappe-full-frontend",
+      "message": "running"
+    },
+    {
+      "status": "PASS",
+      "check": "container frappe-full-websocket",
+      "message": "running"
+    },
+    {
+      "status": "PASS",
+      "check": "container frappe-full-queue-short",
+      "message": "running"
+    },
+    {
+      "status": "PASS",
+      "check": "container frappe-full-queue-long",
+      "message": "running"
+    },
+    {
+      "status": "PASS",
+      "check": "container frappe-full-scheduler",
+      "message": "running"
+    },
+    {
+      "status": "PASS",
+      "check": "[full] HTTP ping",
+      "message": "https://delta.internal:8443/api/method/ping"
+    },
+    {
+      "status": "PASS",
+      "check": "[full] mariadb",
+      "message": "ping ok"
+    },
+    {
+      "status": "PASS",
+      "check": "[full] frappe-full-redis-cache",
+      "message": "PONG"
+    },
+    {
+      "status": "PASS",
+      "check": "[full] frappe-full-redis-queue",
+      "message": "PONG"
+    },
+    {
+      "status": "PASS",
+      "check": "[full] frappe-full-redis-socketio",
+      "message": "PONG"
+    },
+    {
+      "status": "PASS",
+      "check": "[frappe] DocType DocType",
+      "message": "count=1033"
+    },
+    {
+      "status": "PASS",
+      "check": "[erpnext] DocType Customer",
+      "message": "count=0"
+    },
+    {
+      "status": "PASS",
+      "check": "[helpdesk] DocType HD Ticket",
+      "message": "count=1"
+    },
+    {
+      "status": "PASS",
+      "check": "[crm] DocType CRM Lead",
+      "message": "count=0"
+    },
+    {
+      "status": "PASS",
+      "check": "[hrms] DocType Employee",
+      "message": "count=0"
+    },
+    {
+      "status": "PASS",
+      "check": "[insights] DocType Insights Dashboard",
+      "message": "count=0"
+    },
+    {
+      "status": "PASS",
+      "check": "[builder] DocType Builder Page",
+      "message": "count=0"
+    },
+    {
+      "status": "PASS",
+      "check": "[frappe-full-backend] disk usage",
+      "message": "55% used (131G)"
+    },
+    {
+      "status": "WARN",
+      "check": "[frappe-full-backend] queue depth",
+      "message": "could not query"
+    },
+    {
+      "status": "WARN",
+      "check": "[frappe-full-backend] scheduler",
+      "message": "Scheduler is disabled for site delta.internal "
+    },
+    {
+      "status": "PASS",
+      "check": "[frappe-full-backend] recent errors",
+      "message": "0"
+    }
+  ]
+}
