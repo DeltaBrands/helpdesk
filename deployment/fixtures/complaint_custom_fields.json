@@ -1,0 +1,150 @@
+{
+  "_comment": "Delta Brands Helpdesk - Complaint Intake Custom Fields. Source of truth: deployment/fixtures/complaint-enums.md. Applied by deployment/scripts/apply_custom_fields.py.",
+  "_version": "1.0.0",
+  "_updated": "2026-04-15",
+  "_target_doctype": "HD Ticket",
+
+  "fields": [
+    {
+      "fieldname": "complaint_intake_section",
+      "fieldtype": "Section Break",
+      "label": "Complaint Intake",
+      "insert_after": "description",
+      "collapsible": 0
+    },
+    {
+      "fieldname": "source",
+      "fieldtype": "Select",
+      "label": "Source",
+      "options": "Consumer\nB2B Customer",
+      "default": "Consumer",
+      "reqd": 1,
+      "in_list_view": 1,
+      "in_standard_filter": 1,
+      "insert_after": "complaint_intake_section",
+      "description": "B2C consumer vs B2B/distributor complaint. Drives routing and SLA."
+    },
+    {
+      "fieldname": "brand",
+      "fieldtype": "Link",
+      "options": "Delta Brand",
+      "label": "Brand",
+      "reqd": 0,
+      "in_list_view": 1,
+      "in_standard_filter": 1,
+      "insert_after": "source",
+      "description": "Delta Brands product line (Great Scents, PowerHouse, etc.)."
+    },
+    {
+      "fieldname": "complaint_type",
+      "fieldtype": "Select",
+      "label": "Complaint Type",
+      "options": "\nProduct Quality\nProduct Performance\nPackaging Defect\nSafety/Medical\nShipping/Fulfillment\nOther",
+      "reqd": 1,
+      "in_list_view": 1,
+      "in_standard_filter": 1,
+      "insert_after": "brand",
+      "description": "Category of complaint. Safety/Medical triggers auto-escalation."
+    },
+    {
+      "fieldname": "intake_col_break_1",
+      "fieldtype": "Column Break",
+      "insert_after": "complaint_type"
+    },
+    {
+      "fieldname": "form_of_contact",
+      "fieldtype": "Select",
+      "label": "Form of Contact",
+      "options": "Email\nPhone\nMail",
+      "default": "Email",
+      "reqd": 0,
+      "insert_after": "intake_col_break_1",
+      "description": "How the complaint was received."
+    },
+    {
+      "fieldname": "retailer",
+      "fieldtype": "Data",
+      "label": "Retailer",
+      "reqd": 0,
+      "in_standard_filter": 1,
+      "insert_after": "form_of_contact",
+      "description": "Retailer where product was purchased (e.g. Dollar General, Walgreens, Walmart)."
+    },
+    {
+      "fieldname": "risk_level",
+      "fieldtype": "Select",
+      "label": "Risk Level",
+      "options": "Low\nMedium\nHigh\nCritical",
+      "default": "Low",
+      "reqd": 0,
+      "in_list_view": 1,
+      "in_standard_filter": 1,
+      "insert_after": "retailer",
+      "description": "Risk classification. Critical = Safety/Medical; auto-set by hook."
+    },
+
+    {
+      "fieldname": "investigation_section",
+      "fieldtype": "Section Break",
+      "label": "Investigation",
+      "insert_after": "risk_level",
+      "collapsible": 1
+    },
+    {
+      "fieldname": "photos_received",
+      "fieldtype": "Check",
+      "label": "Photos Received",
+      "default": "0",
+      "insert_after": "investigation_section",
+      "description": "Complainant provided photos of the issue."
+    },
+    {
+      "fieldname": "sample_returned",
+      "fieldtype": "Check",
+      "label": "Sample Returned",
+      "default": "0",
+      "insert_after": "photos_received",
+      "description": "Physical sample returned for lab analysis."
+    },
+    {
+      "fieldname": "investigation_col_break",
+      "fieldtype": "Column Break",
+      "insert_after": "sample_returned"
+    },
+    {
+      "fieldname": "follow_up_required",
+      "fieldtype": "Check",
+      "label": "Follow-up Required",
+      "default": "0",
+      "insert_after": "investigation_col_break",
+      "description": "Additional customer contact needed after resolution."
+    },
+    {
+      "fieldname": "repeat_complainant",
+      "fieldtype": "Check",
+      "label": "Repeat Complainant",
+      "default": "0",
+      "read_only": 1,
+      "insert_after": "follow_up_required",
+      "description": "Auto-flagged if same email has >=3 tickets in 30 days."
+    },
+
+    {
+      "fieldname": "migration_section",
+      "fieldtype": "Section Break",
+      "label": "Migration",
+      "insert_after": "repeat_complainant",
+      "collapsible": 1,
+      "collapsible_depends_on": "eval:!doc.legacy_id"
+    },
+    {
+      "fieldname": "legacy_id",
+      "fieldtype": "Data",
+      "label": "Legacy ID",
+      "unique": 1,
+      "reqd": 0,
+      "insert_after": "migration_section",
+      "description": "Reference ID from the legacy complaint system (SharePoint List / Microsoft Forms). Unique. Leave blank for new tickets."
+    }
+  ]
+}
