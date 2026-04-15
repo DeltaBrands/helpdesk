@@ -1,0 +1,54 @@
+{
+  "_comment": "Delta Brands Helpdesk RBAC. Applied by deployment/scripts/apply_rbac.py. Permission matrix derived from PRD-GAP-Analizi.md §7 and SECURITY-POLICY.md.",
+  "_version": "1.0.0",
+  "_updated": "2026-04-15",
+
+  "roles": [
+    {
+      "role_name": "Delta System Manager",
+      "desk_access": 1,
+      "two_factor_auth": 1,
+      "description": "Full admin on all Delta Helpdesk DocTypes. Manages users, email accounts, custom fields, workflows. Required for onboarding and incident response."
+    },
+    {
+      "role_name": "Delta Support Manager",
+      "desk_access": 1,
+      "two_factor_auth": 1,
+      "description": "Team lead for agents. Reads all tickets, writes team's tickets, approves high-risk workflows, runs reports. No delete, no import."
+    },
+    {
+      "role_name": "Delta Support Agent",
+      "desk_access": 1,
+      "two_factor_auth": 0,
+      "description": "Individual agent. Reads/writes assigned and owned tickets, comments, replies to customer. No delete, cancel, or export."
+    },
+    {
+      "role_name": "Delta Customer",
+      "desk_access": 0,
+      "two_factor_auth": 0,
+      "description": "Customer portal user. Reads and creates own tickets only (if_owner=1). No delete."
+    }
+  ],
+
+  "permissions": [
+    { "parent": "HD Ticket", "role": "Delta System Manager", "permlevel": 0, "read": 1, "write": 1, "create": 1, "delete": 1, "cancel": 1, "amend": 1, "report": 1, "export": 1, "import_": 1, "print_": 1, "email": 1, "share": 1, "set_user_permissions": 1, "if_owner": 0 },
+    { "parent": "HD Ticket", "role": "Delta Support Manager", "permlevel": 0, "read": 1, "write": 1, "create": 1, "delete": 0, "cancel": 1, "report": 1, "export": 1, "print_": 1, "email": 1, "if_owner": 0 },
+    { "parent": "HD Ticket", "role": "Delta Support Agent", "permlevel": 0, "read": 1, "write": 1, "create": 1, "delete": 0, "cancel": 0, "report": 0, "export": 0, "print_": 1, "email": 1, "if_owner": 0 },
+    { "parent": "HD Ticket", "role": "Delta Customer", "permlevel": 0, "read": 1, "write": 1, "create": 1, "delete": 0, "cancel": 0, "report": 0, "export": 0, "print_": 0, "email": 0, "if_owner": 1 },
+
+    { "parent": "HD Ticket Comment", "role": "Delta System Manager", "permlevel": 0, "read": 1, "write": 1, "create": 1, "delete": 1, "report": 1, "export": 1, "print_": 1, "email": 1, "if_owner": 0 },
+    { "parent": "HD Ticket Comment", "role": "Delta Support Manager", "permlevel": 0, "read": 1, "write": 1, "create": 1, "delete": 0, "report": 1, "print_": 1, "email": 1, "if_owner": 0 },
+    { "parent": "HD Ticket Comment", "role": "Delta Support Agent", "permlevel": 0, "read": 1, "write": 1, "create": 1, "delete": 0, "print_": 1, "if_owner": 0 },
+    { "parent": "HD Ticket Comment", "role": "Delta Customer", "permlevel": 0, "read": 1, "write": 0, "create": 0, "delete": 0, "if_owner": 1 },
+
+    { "parent": "Email Account", "role": "Delta System Manager", "permlevel": 0, "read": 1, "write": 1, "create": 1, "delete": 1, "report": 1, "if_owner": 0 },
+    { "parent": "Custom Field", "role": "Delta System Manager", "permlevel": 0, "read": 1, "write": 1, "create": 1, "delete": 1, "if_owner": 0 },
+    { "parent": "Delta Brand", "role": "Delta System Manager", "permlevel": 0, "read": 1, "write": 1, "create": 1, "delete": 1, "report": 1, "export": 1, "import_": 1, "if_owner": 0 },
+    { "parent": "Delta Brand", "role": "Delta Support Manager", "permlevel": 0, "read": 1, "write": 1, "create": 1, "report": 1, "if_owner": 0 },
+    { "parent": "Delta Brand", "role": "Delta Support Agent", "permlevel": 0, "read": 1, "if_owner": 0 },
+
+    { "parent": "Notification", "role": "Delta System Manager", "permlevel": 0, "read": 1, "write": 1, "create": 1, "delete": 1, "report": 1, "if_owner": 0 },
+    { "parent": "Notification", "role": "Delta Support Manager", "permlevel": 0, "read": 1, "write": 1, "create": 1, "report": 1, "if_owner": 0 },
+    { "parent": "Notification", "role": "Delta Support Agent", "permlevel": 0, "read": 1, "if_owner": 0 }
+  ]
+}
