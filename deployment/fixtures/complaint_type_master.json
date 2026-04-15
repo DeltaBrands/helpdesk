@@ -1,0 +1,60 @@
+{
+  "_comment": "Complaint type master data for HD Ticket Type doctype. Source: fixtures/complaint-enums.md §4.",
+  "_version": "1.0.0",
+  "_updated": "2026-04-15",
+
+  "complaint_types": [
+    {
+      "name": "Product Quality",
+      "description": "Defects, discoloration, spoilage, off-spec product.",
+      "default_risk_level": "Medium",
+      "requires_escalation": 0,
+      "default_priority": "Medium"
+    },
+    {
+      "name": "Product Performance",
+      "description": "Product does not perform as expected (scent fading, cleaning power, etc.).",
+      "default_risk_level": "Low",
+      "requires_escalation": 0,
+      "default_priority": "Medium"
+    },
+    {
+      "name": "Packaging Defect",
+      "description": "Broken, leaking, mislabeled, or damaged packaging.",
+      "default_risk_level": "Medium",
+      "requires_escalation": 0,
+      "default_priority": "Medium"
+    },
+    {
+      "name": "Safety/Medical",
+      "description": "Injury, adverse reaction, or health incident. AUTO-ESCALATES to critical risk and manager alert.",
+      "default_risk_level": "Critical",
+      "requires_escalation": 1,
+      "default_priority": "Urgent"
+    },
+    {
+      "name": "Shipping/Fulfillment",
+      "description": "Wrong item, short-ship, late delivery, damaged in transit, deduction claim.",
+      "default_risk_level": "Low",
+      "requires_escalation": 0,
+      "default_priority": "Medium"
+    },
+    {
+      "name": "Other",
+      "description": "Catch-all for complaints that do not fit the primary categories.",
+      "default_risk_level": "Low",
+      "requires_escalation": 0,
+      "default_priority": "Low"
+    }
+  ],
+
+  "risk_level_sla_hours": {
+    "Low": 72,
+    "Medium": 24,
+    "High": 8,
+    "Critical": 2
+  },
+
+  "form_of_contact_values": ["Email", "Phone", "Mail"],
+  "source_values": ["Consumer", "B2B Customer"]
+}
