@@ -1,0 +1,38 @@
+{
+  "_comment": "HD Ticket workflow state machine for Delta Brands. Applied by deployment/scripts/install_hooks.py. Safety/Medical gets shortcut to Pending Review via auto_escalate hook.",
+  "_version": "1.0.0",
+  "_updated": "2026-04-15",
+
+  "workflow_name": "Delta HD Ticket Workflow",
+  "document_type": "HD Ticket",
+  "is_active": 1,
+  "override_status": 1,
+  "workflow_state_field": "workflow_state",
+  "send_email_alert": 0,
+
+  "states": [
+    {"state": "Open", "doc_status": "0", "allow_edit": "Delta Support Agent", "style": "Primary"},
+    {"state": "Under Investigation", "doc_status": "0", "allow_edit": "Delta Support Agent", "style": "Info"},
+    {"state": "Waiting Customer", "doc_status": "0", "allow_edit": "Delta Support Agent", "style": "Warning"},
+    {"state": "Pending Review", "doc_status": "0", "allow_edit": "Delta Support Manager", "style": "Warning"},
+    {"state": "Resolved", "doc_status": "0", "allow_edit": "Delta Support Agent", "style": "Success"},
+    {"state": "Closed", "doc_status": "1", "allow_edit": "Delta Support Manager", "style": "Success"},
+    {"state": "Reopened", "doc_status": "0", "allow_edit": "Delta Support Agent", "style": "Danger"}
+  ],
+
+  "transitions": [
+    {"state": "Open",                 "action": "Start Investigation",  "next_state": "Under Investigation", "allowed": "Delta Support Agent"},
+    {"state": "Open",                 "action": "Escalate to Manager",  "next_state": "Pending Review",      "allowed": "Delta Support Agent,Delta Support Manager"},
+    {"state": "Under Investigation",  "action": "Request Customer Info","next_state": "Waiting Customer",    "allowed": "Delta Support Agent"},
+    {"state": "Under Investigation",  "action": "Resolve",              "next_state": "Resolved",            "allowed": "Delta Support Agent"},
+    {"state": "Under Investigation",  "action": "Escalate to Manager",  "next_state": "Pending Review",      "allowed": "Delta Support Agent,Delta Support Manager"},
+    {"state": "Waiting Customer",     "action": "Resume Investigation", "next_state": "Under Investigation", "allowed": "Delta Support Agent"},
+    {"state": "Waiting Customer",     "action": "Resolve",              "next_state": "Resolved",            "allowed": "Delta Support Agent"},
+    {"state": "Pending Review",       "action": "Approve Resolution",   "next_state": "Resolved",            "allowed": "Delta Support Manager"},
+    {"state": "Pending Review",       "action": "Return to Agent",      "next_state": "Under Investigation", "allowed": "Delta Support Manager"},
+    {"state": "Resolved",             "action": "Close",                "next_state": "Closed",              "allowed": "Delta Support Manager"},
+    {"state": "Resolved",             "action": "Reopen",               "next_state": "Reopened",            "allowed": "Delta Support Agent,Delta Customer"},
+    {"state": "Closed",               "action": "Reopen",               "next_state": "Reopened",            "allowed": "Delta Support Manager"},
+    {"state": "Reopened",             "action": "Start Investigation",  "next_state": "Under Investigation", "allowed": "Delta Support Agent"}
+  ]
+}

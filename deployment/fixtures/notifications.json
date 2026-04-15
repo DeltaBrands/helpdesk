@@ -1,0 +1,49 @@
+{
+  "_comment": "HD Ticket Notification fixtures. Applied by deployment/scripts/install_hooks.py.",
+  "_version": "1.0.0",
+  "_updated": "2026-04-15",
+
+  "notifications": [
+    {
+      "name": "Delta — Safety/Medical Ticket Alert",
+      "subject": "[URGENT] Safety/Medical complaint: {{ doc.name }} — {{ doc.subject }}",
+      "document_type": "HD Ticket",
+      "event": "New",
+      "condition": "doc.complaint_type == 'Safety/Medical'",
+      "recipients": [
+        {"receiver_by_role": "Delta Support Manager"},
+        {"receiver_by_role": "Delta System Manager"}
+      ],
+      "channel": "Email",
+      "enabled": 1,
+      "message": "Yeni Safety/Medical şikâyet: {{ doc.name }}\n\nKonu: {{ doc.subject }}\nMarka: {{ doc.brand or '-' }}\nMüşteri: {{ doc.raised_by }}\n\nDetay: {{ doc.description[:500] }}\n\nBu ticket otomatik olarak Urgent önceliğe yükseltildi. Lütfen 2 saat içinde inceleyin."
+    },
+    {
+      "name": "Delta — Repeat Complainant Flagged",
+      "subject": "Repeat complainant: {{ doc.raised_by }} — {{ doc.name }}",
+      "document_type": "HD Ticket",
+      "event": "Value Change",
+      "value_changed": "repeat_complainant",
+      "condition": "doc.repeat_complainant == 1",
+      "recipients": [{"receiver_by_role": "Delta Support Manager"}],
+      "channel": "Email",
+      "enabled": 1,
+      "message": "{{ doc.raised_by }} son 30 gün içinde 3+ ticket açtı. Bu müşteri ile görüşme planlayın.\n\nSon ticket: {{ doc.name }} — {{ doc.subject }}"
+    },
+    {
+      "name": "Delta — SLA Breach Warning (80% used)",
+      "subject": "SLA uyarısı: {{ doc.name }} (%80 süreye ulaşıldı)",
+      "document_type": "HD Ticket",
+      "event": "Days After",
+      "date_changed": "response_by",
+      "days_in_advance": 0,
+      "condition": "doc.status != 'Closed' and doc.status != 'Resolved'",
+      "recipients": [
+        {"receiver_by_document_field": "_assign"}
+      ],
+      "channel": "Email",
+      "enabled": 1,
+      "message": "{{ doc.name }} SLA yanıt süresine yaklaşıyor. Lütfen müşteriye yanıt verin veya üst birime yönlendirin."
+    }
+  ]
+}
